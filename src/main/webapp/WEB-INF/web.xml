@@ -7,7 +7,7 @@
 
     <servlet>
         <servlet-name>EmailListServlet</servlet-name>
-        <servlet-class>org.example.demo.EmailListServlet</servlet-class>
+        <servlet-class>org.example.demo.controller.EmailListServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>EmailListServlet</servlet-name>

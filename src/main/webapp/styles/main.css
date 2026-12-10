@@ -1,42 +1,88 @@
+/* Thiết lập font chữ và căn lề chung cho toàn trang */
 body {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11pt;
-    margin-left: 2em;
-    margin-right: 2em;
+    font-size: 14px;
+    margin: 2em auto;
+    max-width: 450px;
+    padding: 20px 30px;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
 }
+
+/* Tiêu đề chính màu xanh teal đặc trưng */
 h1 {
+    font-size: 22px;
     color: teal;
+    margin-top: 0;
+    margin-bottom: 0.5em;
 }
+
+p {
+    line-height: 1.5;
+    color: #333333;
+}
+
+/* Dòng thông báo lỗi hoặc trạng thái (${message}) */
+p i {
+    color: #d9534f;
+}
+
+/* Căn chỉnh nhãn (Label) thẳng hàng bên trái */
 label {
     float: left;
-    width: 6em;
-    margin-bottom: 0.5em;
+    width: 7em;
+    margin-bottom: 0.8em;
+    font-weight: bold;
+    color: #333333;
 }
-input[type="text"], input[type="email"] {
-    width: 15em;
+
+/* Ô nhập liệu văn bản và email */
+input[type="text"],
+input[type="email"] {
+    width: 18em;
+    padding: 6px 8px;
     margin-left: 0.5em;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.8em;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    box-sizing: border-box;
 }
+
+input[type="text"]:focus,
+input[type="email"]:focus {
+    outline: none;
+    border-color: teal;
+    box-shadow: 0 0 3px rgba(0, 128, 128, 0.3);
+}
+
+/* Xuống dòng rõ ràng sau mỗi cặp label + input */
 br {
     clear: both;
 }
-#submit {
-    margin-left: 0.5em; }
 
-/* Định dạng các nhãn form cho thẳng hàng */
-label {
-    float: left;
-    width: 16em;          /* Tăng lên 16em hoặc 17em để đủ chứa các câu dài */
-    padding-bottom: 0.5em;
+/* Các class tùy chỉnh có sẵn trong HTML của bạn */
+.pad_top {
+    padding-top: 0.35em;
+}
+
+.margin_left {
+    margin-left: 0.5em;
+}
+
+/* Nút bấm Join Now */
+input[type="submit"] {
+    padding: 8px 18px;
+    background-color: teal;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
     font-weight: bold;
+    cursor: pointer;
+    margin-top: 0.5em;
 }
 
-br {
-    clear: left;
-}
-
-ul {
-    margin: 0;
-    padding-left: 16em;   /* Phải khớp với độ rộng của label bên trên */
-    list-style-type: disc;
+input[type="submit"]:hover {
+    background-color: #006666;
 }

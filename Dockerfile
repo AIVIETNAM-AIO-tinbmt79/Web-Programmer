@@ -1,23 +1,17 @@
-
-# Stage 1: Build bằng JDK 24
-FROM maven:3.9-eclipse-temurin-24 AS build
-
+# Giai đoạn 1: Build file .war bằng Maven
+FROM maven:3.9.6-eclipse-temurin-17 AS build
 WORKDIR /app
-
 COPY pom.xml .
-RUN mvn dependency:go-offline -B
-
 COPY src ./src
-
 RUN mvn clean package -DskipTests
 
-# Stage 2: Giữ Tomcat 9.0.12
-FROM tomcat:9.0.12-jre8
-
+# Giai đoạn 2: Chạy ứng dụng trên Tomcat 9
+FROM tomcat:9.0-jdk17-temurin
+# Xóa các ứng dụng mặc định của Tomcat để tránh xung đột
 RUN rm -rf /usr/local/tomcat/webapps/*
 
-COPY --from=build /app/target/demo-1.0-SNAPSHOT.war /usr/local/tomcat/webapps/ROOT.war
+# Copy file .war đã build thành ROOT.war để chạy ở đường dẫn gốc "/"
+COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/ROOT.war
 
 EXPOSE 8080
-
 CMD ["catalina.sh", "run"]
