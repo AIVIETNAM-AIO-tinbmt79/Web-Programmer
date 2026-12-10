@@ -133,4 +133,61 @@ public class UserDB {
             pool.freeConnection(connection);
         }
     }
+
+    public static String executeSQL(String sqlStatement) {
+        ConnectionPool pool = ConnectionPool.getInstance();
+        Connection connection = pool.getConnection();
+        Statement statement = null;
+        ResultSet resultSet = null;
+        StringBuilder htmlTable = new StringBuilder();
+
+        try {
+            if (connection == null) {
+                return "<p><b>Error:</b> Cannot connect to database.</p>";
+            }
+            statement = connection.createStatement();
+            sqlStatement = sqlStatement.trim();
+
+            if (sqlStatement.length() >= 6 &&
+                    sqlStatement.substring(0, 6).equalsIgnoreCase("select")) {
+                resultSet = statement.executeQuery(sqlStatement);
+                ResultSetMetaData metaData = resultSet.getMetaData();
+                int columnCount = metaData.getColumnCount();
+
+                htmlTable.append("<table border=\"1\" cellpadding=\"5\" cellspacing=\"0\">");
+                htmlTable.append("<tr>");
+                for (int i = 1; i <= columnCount; i++) {
+                    htmlTable.append("<th>").append(metaData.getColumnName(i)).append("</th>");
+                }
+                htmlTable.append("</tr>");
+
+                while (resultSet.next()) {
+                    htmlTable.append("<tr>");
+                    for (int i = 1; i <= columnCount; i++) {
+                        htmlTable.append("<td>").append(resultSet.getString(i)).append("</td>");
+                    }
+                    htmlTable.append("</tr>");
+                }
+                htmlTable.append("</table>");
+            } else {
+                int i = statement.executeUpdate(sqlStatement);
+                if (i == 0) {
+                    htmlTable.append("<p>The statement executed successfully.</p>");
+                } else {
+                    htmlTable.append("<p>The statement executed successfully.<br>")
+                            .append(i).append(" row(s) affected.</p>");
+                }
+            }
+            return htmlTable.toString();
+        } catch (SQLException e) {
+            return "<p>Error executing the SQL statement: <br>" + e.getMessage() + "</p>";
+        } finally {
+            DBUtil.closeResultSet(resultSet);
+            try {
+                if (statement != null) statement.close();
+            } catch (SQLException ignored) {}
+            pool.freeConnection(connection);
+        }
+    }
+
 }
