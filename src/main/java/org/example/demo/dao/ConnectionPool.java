@@ -24,20 +24,28 @@ public class ConnectionPool {
         return pool;
     }
 
-    public Connection getConnection(){
+    public Connection getConnection() {
+        if (dataSource == null) {
+            System.err.println("Lỗi: dataSource bị null (Tomcat chưa nạp được context.xml)");
+            return null;
+        }
         try {
             return dataSource.getConnection();
         } catch (SQLException e) {
-            System.out.println("SQLException: " + e.getMessage());
+            System.err.println("Lỗi kết nối PostgreSQL: " + e.getMessage());
+            e.printStackTrace();
             return null;
         }
     }
 
-    public void freeConnection(Connection c){
+    public void freeConnection(Connection c) {
         try {
-            c.close();
+            if (c != null) {
+                c.close();
+            }
         } catch (SQLException e) {
-            System.out.println("SQLException: " + e.getMessage());
+            System.err.println("Lỗi đóng kết nối: " + e.getMessage());
         }
     }
+
 }
