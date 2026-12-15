@@ -12,24 +12,28 @@ public class DBUtil {
             createEntityManagerFactory();
 
     private static EntityManagerFactory createEntityManagerFactory() {
-        Map<String, Object> properties = new HashMap<>();
-
+        String url = System.getenv("DB_URL");
+        String username = System.getenv("DB_USER");
         String password = System.getenv("DB_PASSWORD");
 
-        if (password == null || password.isEmpty()) {
+        if (url == null || username == null || password == null
+                || url.isEmpty() || username.isEmpty()
+                || password.isEmpty()) {
             throw new IllegalStateException(
-                    "Chua cau hinh bien moi truong DB_PASSWORD"
+                    "Missing DB_URL, DB_USER or DB_PASSWORD"
             );
         }
 
-        properties.put(
-                "javax.persistence.jdbc.password",
-                password
-        );
+        Map<String, Object> properties = new HashMap<>();
+
+        properties.put("javax.persistence.jdbc.url", url);
+        properties.put("javax.persistence.jdbc.driver",
+                "org.postgresql.Driver");
+        properties.put("javax.persistence.jdbc.user", username);
+        properties.put("javax.persistence.jdbc.password", password);
 
         return Persistence.createEntityManagerFactory(
-                "emailListPU",
-                properties
+                "emailListPU", properties
         );
     }
 
