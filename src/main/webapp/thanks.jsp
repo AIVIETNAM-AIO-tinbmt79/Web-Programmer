@@ -29,11 +29,6 @@
     <input type="submit" value="Return">
 </form>
 
-<form action="sqlGateway" method="get">
-    <label>&nbsp;</label>
-    <input type="submit" value="Check Database">
-</form>
-
 
 </body>
 </html>

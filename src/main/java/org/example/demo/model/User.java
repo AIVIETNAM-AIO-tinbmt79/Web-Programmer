@@ -1,17 +1,17 @@
 package org.example.demo.model;
-
-
 import java.io.Serializable;
+import javax.persistence.*;
 
+@Entity
+@Table(name = "users")
 public class User implements Serializable {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String firstName;
     private String lastName;
     private String email;
-    private String dob;
-    private String hearAboutUs;
-    private String cdOffers;
-    private String specialOffers;
-    private String[] contactMethods;
+
 
     public User() {
         firstName = "";
@@ -23,7 +23,6 @@ public class User implements Serializable {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
-
     }
 
 
@@ -49,6 +48,10 @@ public class User implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public Long getId() {
+        return id;
     }
 
 }

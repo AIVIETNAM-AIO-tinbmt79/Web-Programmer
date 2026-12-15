@@ -30,10 +30,5 @@
     <input type="submit" value="Join Now" class="margin_left">
 </form>
 
-<form action="sqlGateway" method="get">
-    <label>&nbsp;</label>
-    <input type="submit" value="Check Database">
-</form>
-
 </body>
 </html>
