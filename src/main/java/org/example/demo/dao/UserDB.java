@@ -1,7 +1,7 @@
 package org.example.demo.dao;
 
-import java.sql.*;
 import org.example.demo.model.User;
+import org.example.demo.util.DBUtil;
 
 import javax.persistence.EntityManager;
 import javax.persistence.EntityTransaction;
